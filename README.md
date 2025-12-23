@@ -1,20 +1,77 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Appliance Repair Clinic | Cool Doc
 
-# Run and deploy your AI Studio app
+Лендинг-пейдж для ремонтной службы бытовой техники в Лос-Анджелесе.
 
-This contains everything you need to run your app locally.
+## 📚 Документация проекта
 
-View your app in AI Studio: https://ai.studio/apps/drive/1zio4peLfXJiJBsU2Bj_sOZsOvM1fTkFA
+### 🚀 Быстрый старт
+- **[QUICK_START.md](./QUICK_START.md)** - Краткая схема как работает проект (Strapi + React)
 
-## Run Locally
+### 🏗️ Архитектура
+- **[ACTION_PLAN.md](./ACTION_PLAN.md)** - План действий и текущий статус
 
-**Prerequisites:**  Node.js
+### ⚙️ Настройка
+- **[STRAPI_SETUP_STEPS.md](./STRAPI_SETUP_STEPS.md)** - Пошаговая инструкция по настройке Strapi
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🎯 Текущее состояние
+
+**Архитектура:** Монолитный React проект с хардкод данными
+**Цель:** Рефакторинг в Headless CMS архитектуру (Strapi + React)
+
+**Статус:**
+- ✅ Strapi установлен в `backend/`
+- ✅ CORS настроен
+- ✅ Пользователь зарегистрирован
+- 🔄 Настройка Content Types в процессе
+
+---
+
+## 🚀 Локальный запуск
+
+### Backend (Strapi):
+```bash
+cd backend
+npm run develop
+# → http://localhost:1337/admin
+```
+
+### Frontend (React):
+```bash
+npm install
+npm run dev
+# → http://localhost:3000
+```
+
+---
+
+## 📦 Структура проекта
+
+```
+Clinic--1/
+├── src/                    # React компоненты (текущий код)
+├── components/             # UI компоненты
+├── services/               # Сервисы (Gemini API)
+├── backend/                # Strapi CMS
+└── docs/                   # Документация
+```
+
+---
+
+## 🔄 План рефакторинга
+
+1. ✅ Настройка Strapi Backend
+2. ⬜ Настройка Frontend API клиента
+3. ⬜ Рефакторинг Frontend компонентов
+4. ⬜ Интеграция Stripe
+5. ⬜ Создание админ-панели
+6. ⬜ Деплой
+
+---
+
+## 📖 Полезные ссылки
+
+- [Strapi Documentation](https://docs.strapi.io/)
+- [React Documentation](https://react.dev/)
+- [Vite Documentation](https://vitejs.dev/)
