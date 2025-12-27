@@ -1,8 +1,165 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, MapPin, User, Phone, Mail, ShieldCheck, Flame, BadgeCheck } from 'lucide-react';
 
+/**
+ * Список разрешенных ZIP кодов для обслуживания
+ */
+const ALLOWED_ZIP_CODES = [
+  90077,
+  90290,
+  91301,
+  91302,
+  91303,
+  91304,
+  91306,
+  91307,
+  91311,
+  91316,
+  91324,
+  91325,
+  91326,
+  91330,
+  91331,
+  91335,
+  91403,
+  91405,
+  91406,
+  91411,
+  91423,
+  91436,
+  91505,
+  91601,
+  91602,
+  91604,
+  91605,
+  91606,
+  91607,
+  93021,
+  93063,
+  93065
+];
+
+/**
+ * Форматирует телефонный номер в американский формат: (XXX) XXX-XXXX
+ */
+const formatPhoneNumber = (value: string): string => {
+  // Убираем все нецифровые символы
+  const phoneNumber = value.replace(/\D/g, '');
+
+  // Ограничиваем до 10 цифр
+  const phoneNumberLength = phoneNumber.length;
+  if (phoneNumberLength < 4) return phoneNumber;
+  if (phoneNumberLength < 7) {
+    return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(3)}`;
+  }
+  return `(${phoneNumber.slice(0, 3)}) ${phoneNumber.slice(3, 6)}-${phoneNumber.slice(6, 10)}`;
+};
+
+/**
+ * Извлекает только цифры из телефонного номера
+ */
+const getPhoneDigits = (value: string): string => {
+  return value.replace(/\D/g, '');
+};
+
 export const HeroForm: React.FC = () => {
+  const [zipCode, setZipCode] = useState('');
+  const [zipError, setZipError] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [email, setEmail] = useState('');
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target.value;
+    const digits = getPhoneDigits(input);
+
+    // Ограничиваем до 10 цифр
+    if (digits.length <= 10) {
+      const formatted = formatPhoneNumber(input);
+      setPhoneNumber(formatted);
+    }
+  };
+
+  const handleZipChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+
+    // Разрешаем только цифры
+    const digitsOnly = value.replace(/\D/g, '');
+
+    // Ограничиваем длину до 5 цифр (стандартный ZIP код)
+    const zipValue = digitsOnly.slice(0, 5);
+
+    setZipCode(zipValue);
+
+    // Очищаем ошибку при вводе
+    if (zipError) {
+      setZipError('');
+    }
+  };
+
+  const validateZipCode = (zip: string): boolean => {
+    const zipNum = parseInt(zip.trim(), 10);
+
+    if (!zip.trim()) {
+      setZipError('');
+      return false; // Пустое поле не валидно, но ошибку не показываем (required field)
+    }
+
+    if (isNaN(zipNum)) {
+      setZipError('Please enter a valid ZIP code');
+      return false;
+    }
+
+    if (!ALLOWED_ZIP_CODES.includes(zipNum)) {
+      setZipError('We do not serve this area. Please enter a ZIP code in our service area.');
+      return false;
+    }
+
+    setZipError('');
+    return true;
+  };
+
+  const handleZipBlur = () => {
+    if (zipCode.trim()) {
+      validateZipCode(zipCode);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Валидация ZIP кода
+    if (!validateZipCode(zipCode)) {
+      return;
+    }
+
+    // Валидация обязательных полей
+    if (!fullName.trim()) {
+      return;
+    }
+
+    // Проверяем, что телефон содержит минимум 10 цифр
+    const phoneDigits = getPhoneDigits(phoneNumber);
+    if (phoneDigits.length < 10) {
+      return;
+    }
+
+    // Email не обязателен, но если введен - проверяем формат
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return;
+    }
+
+    // Здесь логика отправки формы
+    // Сохраняем телефон только с цифрами для отправки
+    console.log('Form submitted:', {
+      zipCode,
+      fullName,
+      phoneNumber: phoneDigits, // Отправляем только цифры
+      email: email || null
+    });
+  };
+
   return (
     <div className="relative z-30 animate-fade-in-up delay-300 w-full max-w-md mx-auto lg:mr-0">
 
@@ -37,16 +194,34 @@ export const HeroForm: React.FC = () => {
           <p className="text-sm text-gray-500 font-medium">Find a technician in your area now.</p>
         </div>
 
-        <form className="space-y-4">
-          <div className="relative group">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#E30613] transition-colors">
-              <MapPin size={20} />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <div className="relative group">
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#E30613] transition-colors z-10 pointer-events-none">
+                <MapPin size={20} />
+              </div>
+              <input
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                placeholder="Zip Code"
+                required
+                value={zipCode}
+                onChange={handleZipChange}
+                onBlur={handleZipBlur}
+                maxLength={5}
+                className={`w-full bg-gray-50/80 border rounded-xl py-4 pl-12 pr-4 text-[#1D1D1B] font-bold placeholder:font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:bg-white transition-all shadow-sm ${zipError
+                  ? 'border-[#E30613] focus:border-[#E30613] focus:ring-[#E30613]/20'
+                  : 'border-gray-200 focus:border-[#E30613] focus:ring-[#E30613]/20'
+                  }`}
+              />
             </div>
-            <input
-              type="text"
-              placeholder="Zip Code"
-              className="w-full bg-gray-50/80 border border-gray-200 rounded-xl py-4 pl-12 pr-4 text-[#1D1D1B] font-bold placeholder:font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#E30613]/20 focus:border-[#E30613] focus:bg-white transition-all shadow-sm"
-            />
+            {zipError && (
+              <div className="mt-2 text-xs font-medium text-[#E30613] flex items-center gap-1">
+                <span>⚠</span>
+                <span>{zipError}</span>
+              </div>
+            )}
           </div>
 
           <div className="space-y-4">
@@ -57,6 +232,9 @@ export const HeroForm: React.FC = () => {
               <input
                 type="text"
                 placeholder="Full Name"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
                 className="w-full bg-gray-50/80 border border-gray-200 rounded-xl py-4 pl-12 pr-4 text-[#1D1D1B] font-bold placeholder:font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1866B9]/20 focus:border-[#1866B9] focus:bg-white transition-all shadow-sm"
               />
             </div>
@@ -66,7 +244,11 @@ export const HeroForm: React.FC = () => {
               </div>
               <input
                 type="tel"
-                placeholder="Phone Number"
+                placeholder="(XXX) XXX-XXXX"
+                required
+                value={phoneNumber}
+                onChange={handlePhoneChange}
+                maxLength={14}
                 className="w-full bg-gray-50/80 border border-gray-200 rounded-xl py-4 pl-12 pr-4 text-[#1D1D1B] font-bold placeholder:font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FDC506]/20 focus:border-[#FDC506] focus:bg-white transition-all shadow-sm"
               />
             </div>
@@ -77,12 +259,18 @@ export const HeroForm: React.FC = () => {
               <input
                 type="email"
                 placeholder="Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-gray-50/80 border border-gray-200 rounded-xl py-4 pl-12 pr-4 text-[#1D1D1B] font-bold placeholder:font-medium placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1D1D1B]/20 focus:border-[#1D1D1B] focus:bg-white transition-all shadow-sm"
               />
             </div>
           </div>
 
-          <button type="button" className="w-full bg-[#1D1D1B] text-white font-[900] py-4 rounded-xl shadow-xl shadow-black/10 hover:bg-[#E30613] hover:shadow-red-600/20 transition-all duration-300 flex items-center justify-center gap-2 group transform hover:-translate-y-1 mt-2">
+          <button
+            type="submit"
+            className="w-full bg-[#1D1D1B] text-white font-[900] py-4 rounded-xl shadow-xl shadow-black/10 hover:bg-[#E30613] hover:shadow-red-600/20 transition-all duration-300 flex items-center justify-center gap-2 group transform hover:-translate-y-1 mt-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#1D1D1B] disabled:hover:translate-y-0"
+            disabled={!!zipError || !zipCode.trim() || !fullName.trim() || getPhoneDigits(phoneNumber).length < 10}
+          >
             <span>Get Schedule & Price</span>
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </button>
