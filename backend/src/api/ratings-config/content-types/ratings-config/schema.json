@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ratings_configs",
+  "info": {
+    "singularName": "ratings-config",
+    "pluralName": "ratings-configs",
+    "displayName": "RatingsConfig"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "totalRating": {
+      "type": "string"
+    },
+    "totalReviews": {
+      "type": "string"
+    }
+  }
+}

@@ -222,3 +222,56 @@ export const strapiHero = {
   },
 };
 
+/**
+ * Тип для рейтингов платформ
+ */
+export interface Rating {
+  platform: string; // 'total' | 'google' | 'facebook' | 'yelp' | 'angi'
+  rating: string; // "5.0", "4.9" и т.д.
+  reviews: string; // "2,500+", "1,908+" и т.д.
+  stars?: number; // Количество звёзд (по умолчанию 5)
+  order?: number; // Порядок отображения
+  image?: any; // Изображение (Media)
+}
+
+/**
+ * Тип для настроек рейтингов
+ */
+export interface RatingsConfig {
+  totalRating?: string; // "5.0"
+  totalReviews?: string; // "2,500+ reviews"
+}
+
+/**
+ * Сервисы для работы с рейтингами
+ */
+export const strapiRatings = {
+  /**
+   * Получить рейтинги платформ (Collection Type)
+   */
+  async getRatings() {
+    const response = await strapiApi.get<StrapiResponse<StrapiEntity<Rating>[]>>(
+      '/ratings?populate=*&sort=order:asc'
+    );
+    return response.data;
+  },
+
+  /**
+   * Получить настройки рейтингов (Collection Type)
+   */
+  async getRatingsConfig() {
+    const response = await strapiApi.get<StrapiResponse<StrapiEntity<RatingsConfig>[]>>(
+      '/ratings-configs?populate=*&pagination[limit]=1&sort=id:desc'
+    );
+
+    // Возвращаем первый элемент из массива
+    if (response.data.data && response.data.data.length > 0) {
+      return {
+        data: response.data.data[0],
+      };
+    }
+
+    return { data: null };
+  },
+};
+
