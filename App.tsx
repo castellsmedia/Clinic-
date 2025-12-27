@@ -20,7 +20,6 @@ import { ExitModal } from './components/ExitModal';
 import { Preloader } from './components/Preloader';
 import { WhyChooseUs } from './components/WhyChooseUs';
 import { ChatBot } from './components/ChatBot';
-import { BlogSection } from './components/BlogSection';
 import { SEOContent } from './components/SEOContent';
 import { CostCalculator } from './components/CostCalculator';
 import { EmergencySection } from './components/EmergencySection';
@@ -146,7 +145,6 @@ const App: React.FC = () => {
         <ServiceMap />
 
         <EmergencySection />
-        <BlogSection />
         <SEOContent />
         <Footer />
 

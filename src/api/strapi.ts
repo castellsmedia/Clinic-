@@ -129,3 +129,96 @@ export const strapiServices = {
   },
 };
 
+/**
+ * Тип для TeamMember (член команды)
+ */
+export interface TeamMember {
+  name: string;
+  role: string;
+  image?: {
+    data: {
+      attributes: {
+        url: string;
+      };
+    } | null;
+  };
+  specialty: string;
+  exp: string;
+  memberId?: string; // UNIT-01, HQ-LEAD и т.д. (НЕ id - это зарезервировано в Strapi)
+  order?: number; // для сортировки
+}
+
+/**
+ * Сервисы для работы с командой
+ */
+export const strapiTeam = {
+  /**
+   * Получить всех членов команды
+   */
+  async getTeamMembers() {
+    const response = await strapiApi.get<StrapiResponse<StrapiEntity<TeamMember>[]>>(
+      '/team-members?populate=*&sort=order:asc'
+    );
+    return response.data;
+  },
+};
+
+/**
+ * Тип для FAQ (вопрос-ответ)
+ */
+export interface FAQ {
+  question: string;
+  answer: string;
+  icon?: string; // название иконки
+  color?: string; // hex цвет
+  order?: number; // для сортировки
+}
+
+/**
+ * Сервисы для работы с FAQ
+ */
+export const strapiFAQ = {
+  /**
+   * Получить все FAQ
+   */
+  async getFAQs() {
+    const response = await strapiApi.get<StrapiResponse<StrapiEntity<FAQ>[]>>(
+      '/faqs?populate=*&sort=order:asc'
+    );
+    return response.data;
+  },
+};
+
+/**
+ * Тип для Hero секции (заголовки главной страницы)
+ */
+export interface Hero {
+  titleLine1?: string; // "THE CLINIC"
+  titleLine2?: string; // "FOR YOUR"
+  titleLine3?: string; // "APPLIANCES"
+  subtitle?: string; // Markdown текст: "We diagnose & cure...\n\n**Licensed. Expert. Same-Day.**"
+}
+
+/**
+ * Сервисы для работы с Hero секцией
+ * Hero создан как Collection Type, поэтому используется endpoint /heroes
+ */
+export const strapiHero = {
+  /**
+   * Получить настройки Hero секции (первый опубликованный элемент)
+   */
+  async getHero() {
+    const response = await strapiApi.get<StrapiResponse<StrapiEntity<Hero>[]>>(
+      '/heroes?populate=*&pagination[limit]=1&sort=id:desc'
+    );
+
+    if (response.data.data && response.data.data.length > 0) {
+      return {
+        data: response.data.data[0],
+      };
+    }
+
+    return { data: null };
+  },
+};
+

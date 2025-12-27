@@ -4,8 +4,14 @@ import { ArrowRight, Shield, Check, Star } from 'lucide-react';
 import { DispatcherStatus } from './DispatcherStatus';
 import { TechnicianRadar } from './TechnicianRadar';
 import { RippleButton } from './ui/RippleButton';
+import { useHero } from '../src/hooks/useHero';
+import ReactMarkdown from 'react-markdown';
+// @ts-ignore - remark-breaks не имеет типов
+import remarkBreaks from 'remark-breaks';
 
 export const HeroText: React.FC = () => {
+  const { hero } = useHero();
+
   const handleScheduleClick = () => {
     window.location.href = 'tel:8187310445';
   };
@@ -56,11 +62,19 @@ export const HeroText: React.FC = () => {
 
       {/* Main Headline - Flex Column for Symmetrical Spacing */}
       <h1 className="text-6xl md:text-[5.5rem] lg:text-[7rem] font-[900] tracking-[-0.04em] text-[#1D1D1B] mb-8 animate-fade-in-up-dramatic flex flex-col gap-0 md:gap-2" style={{ animationDelay: '0.2s' }}>
-        <div className="leading-none">THE <span className="text-[#1866B9]">CLINIC</span></div>
-        <div className="leading-none">FOR YOUR</div>
+        <div className="leading-none">
+          {hero.titleLine1.split(' ').map((word, idx, arr) => {
+            // Если слово "CLINIC", делаем его синим
+            if (word.toUpperCase() === 'CLINIC') {
+              return <span key={idx}><span className="text-[#1866B9]">{word}</span>{idx < arr.length - 1 ? ' ' : ''}</span>;
+            }
+            return <span key={idx}>{word}{idx < arr.length - 1 ? ' ' : ''}</span>;
+          })}
+        </div>
+        <div className="leading-none">{hero.titleLine2}</div>
         <div className="leading-none flex items-baseline">
           <span className="relative inline-block">
-            <span className="relative z-10 text-[#1D1D1B]">APPLIANCES</span>
+            <span className="relative z-10 text-[#1D1D1B]">{hero.titleLine3}</span>
             <div className="absolute bottom-2 left-0 h-1/3 bg-[#FDC506] -z-0 opacity-60 animate-grow-width" style={{ animationDelay: '0.8s' }}></div>
           </span>
           <span className="text-[#E30613] leading-none inline-block animate-pulse-slow">.</span>
@@ -70,10 +84,41 @@ export const HeroText: React.FC = () => {
       {/* Subheadline with vertical divider layout */}
       <div className="flex flex-col md:flex-row gap-6 md:items-center mb-10 animate-fade-in-up-dramatic" style={{ animationDelay: '0.4s' }}>
         <div className="w-12 h-1 bg-[#E30613] md:w-1 md:h-16"></div>
-        <p className="text-lg md:text-xl text-gray-600 max-w-lg font-medium leading-relaxed">
-          We diagnose & cure Refrigerators, Ovens, Washers & Dryers. <br />
-          <span className="text-[#1D1D1B] font-bold">Licensed. Expert. Same-Day.</span>
-        </p>
+        <div className="text-lg md:text-xl max-w-lg font-medium leading-relaxed">
+          <ReactMarkdown
+            remarkPlugins={[remarkBreaks]}
+            components={{
+              p: ({ children }) => <p className="text-gray-600 mb-2 last:mb-0">{children}</p>,
+              strong: ({ children }) => <strong className="text-[#1D1D1B] font-bold">{children}</strong>,
+              em: ({ children }) => <em className="text-gray-600 italic">{children}</em>,
+              br: () => <br className="mb-2" />,
+            }}
+          >
+            {(() => {
+              // Сначала нормализуем переносы и разбиваем на строки
+              let processed = hero.subtitle
+                .replace(/\r\n/g, '\n') // Нормализуем Windows переносы
+                .replace(/\r/g, '\n') // Нормализуем старые Mac переносы
+                .trim(); // Убираем пробелы в начале и конце
+
+              // Разбиваем на строки и обрабатываем каждую
+              const lines = processed
+                .split('\n')
+                .map(line => line.trim()) // Убираем пробелы
+                .filter(line => line.length > 0); // Убираем пустые строки
+
+              // Обрабатываем Markdown форматирование
+              const formattedLines = lines.map(line =>
+                line
+                  .replace(/\*\*\s+/g, '**') // Убираем пробелы после открывающего **
+                  .replace(/\s+\*\*/g, ' **') // Нормализуем пробелы перед закрывающим **
+              );
+
+              // Объединяем двойными переносами для создания параграфов
+              return formattedLines.join('\n\n');
+            })()}
+          </ReactMarkdown>
+        </div>
       </div>
 
       {/* LIVE DISPATCHER STATUS & RADAR WIDGETS */}

@@ -1,6 +1,8 @@
 
 import React, { useState } from 'react';
-import { Plus, Minus, Wallet, ShieldCheck, Clock, BadgeCheck, Phone, MessageCircle, User } from 'lucide-react';
+import { Plus, Minus, BadgeCheck, Phone, MessageCircle, User } from 'lucide-react';
+import { useFAQ } from '../src/hooks/useFAQ';
+import { getFAQIcon } from '../src/utils/faqIconMapper';
 
 interface FAQItemProps {
     q: string;
@@ -66,32 +68,8 @@ const FAQItem: React.FC<FAQItemProps> = ({ q, a, icon, color, isOpen, toggle, id
 export const FAQ: React.FC = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-    const faqs = [
-        {
-            q: "Is it better to repair or replace my appliance?",
-            a: "Our rule of thumb: if repair costs are less than 50% of a new machine's price, repair is better. Our techs give honest advice on whether your specific model is worth saving.",
-            icon: <Wallet size={24} />,
-            color: "#00B67A"
-        },
-        {
-            q: "Do you warranty your parts and labor?",
-            a: "Yes! We provide a 90-day warranty on all labor and parts. If the appliance fails for the same reason within 90 days, we fix it for free.",
-            icon: <ShieldCheck size={24} />,
-            color: "#1866B9"
-        },
-        {
-            q: "How quickly can you fix my refrigerator?",
-            a: "We prioritize refrigeration calls because we know food spoils fast. Same-Day Service is available for most calls booked before noon.",
-            icon: <Clock size={24} />,
-            color: "#E30613"
-        },
-        {
-            q: "Do you service high-end brands like Sub-Zero?",
-            a: "Absolutely. We specialize in luxury brands including Sub-Zero, Viking, Wolf, Thermador, Miele, and Bosch, as well as standard brands like Samsung and LG.",
-            icon: <BadgeCheck size={24} />,
-            color: "#FDC506"
-        }
-    ];
+    // Получаем FAQ из Strapi
+    const { faqs, isLoading, isError } = useFAQ();
 
     return (
         <section className="py-32 bg-[#F8FAFC] relative z-20 overflow-hidden" id="faq">
@@ -150,15 +128,36 @@ export const FAQ: React.FC = () => {
 
                     {/* Right Side: FAQ List */}
                     <div className="lg:col-span-8 flex flex-col gap-4">
-                        {faqs.map((item, idx) => (
-                            <FAQItem
-                                key={idx}
-                                idx={idx}
-                                {...item}
-                                isOpen={openIndex === idx}
-                                toggle={() => setOpenIndex(openIndex === idx ? null : idx)}
-                            />
-                        ))}
+                        {isLoading ? (
+                            <div className="text-center py-20">
+                                <div className="text-gray-400">Загрузка FAQ...</div>
+                            </div>
+                        ) : isError ? (
+                            <div className="text-center py-20">
+                                <div className="text-red-500">Ошибка загрузки FAQ. Проверь подключение к Strapi.</div>
+                            </div>
+                        ) : faqs.length === 0 ? (
+                            <div className="text-center py-20">
+                                <div className="text-gray-400">FAQ не найдены. Добавь их в Strapi админ-панели.</div>
+                            </div>
+                        ) : (
+                            faqs.map((item, idx) => {
+                                const IconComponent = getFAQIcon(item.icon);
+
+                                return (
+                                    <FAQItem
+                                        key={item.id}
+                                        idx={idx}
+                                        q={item.question}
+                                        a={item.answer}
+                                        icon={IconComponent ? <IconComponent size={24} /> : <BadgeCheck size={24} />}
+                                        color={item.color}
+                                        isOpen={openIndex === idx}
+                                        toggle={() => setOpenIndex(openIndex === idx ? null : idx)}
+                                    />
+                                );
+                            })
+                        )}
                     </div>
 
                 </div>
