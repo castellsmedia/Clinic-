@@ -47,3 +47,4 @@ export const getFAQDefaultColor = (index: number): string => {
   return colors[index % colors.length];
 };
 
+
