@@ -7,10 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
 dist
 dist-ssr
 *.local
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +31,19 @@ dist-ssr
 
 # Documentation files
 *.md
+
+# Backend specific (Strapi)
+backend/.tmp
+backend/.env
+backend/dist
+backend/build
+backend/.strapi
+backend/.strapi-updater.json
+backend/.strapi-cloud.json
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
