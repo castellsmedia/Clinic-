@@ -48,3 +48,4 @@ export const getFAQDefaultColor = (index: number): string => {
 };
 
 
+
