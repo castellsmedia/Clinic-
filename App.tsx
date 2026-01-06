@@ -97,12 +97,12 @@ const App: React.FC = () => {
 
         <Header />
 
-        <section className="relative w-full min-h-[100vh] flex flex-col pt-32 md:pt-40 pb-20 overflow-hidden">
+        <section className="relative w-full min-h-[100vh] flex flex-col pt-24 sm:pt-32 md:pt-40 pb-12 sm:pb-20 overflow-hidden">
 
           <Neighborhood videoUrl={null} />
 
-          <div className="flex-grow flex flex-col justify-center px-6 md:px-12 lg:px-20 relative z-20">
-            <div className="w-full max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          <div className="flex-grow flex flex-col justify-center px-4 sm:px-6 md:px-12 lg:px-20 relative z-20">
+            <div className="w-full max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
 
               <div className="lg:col-span-7 order-1 relative">
                 {/* Decorative vertical line */}

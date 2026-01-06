@@ -70,14 +70,14 @@ export const Header: React.FC = () => {
                         }`}>
 
                         {/* TOP RAIL - Dark & Premium */}
-                        <div className={`w-full bg-[#1D1D1B] border-b border-white/10 overflow-hidden relative transition-all duration-500 rounded-t-xl ${scrolled ? 'h-0 opacity-0' : 'h-10 opacity-100'
+                        <div className={`w-full bg-[#1D1D1B] border-b border-white/10 overflow-hidden relative transition-all duration-500 rounded-t-xl ${scrolled ? 'h-0 opacity-0' : 'h-8 sm:h-10 opacity-100'
                             }`}>
-                            <div className="w-full px-6 flex items-center justify-center h-full text-white text-[10px] font-bold tracking-widest uppercase">
-                                <div className="w-full max-w-5xl mx-auto flex items-center justify-between px-4 md:px-0">
+                            <div className="w-full px-4 sm:px-6 flex items-center justify-center h-full text-white text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">
+                                <div className="w-full max-w-5xl mx-auto flex items-center justify-between px-2 sm:px-4 md:px-0">
                                     {trustFeatures.map((feature, idx) => (
-                                        <div key={idx} className="flex items-center gap-2 group cursor-default">
-                                            <div className="p-1 rounded-full bg-white/5 border border-white/10 group-hover:border-white/30 transition-colors">
-                                                <span className="text-[#FDC506] drop-shadow-sm">{feature.icon}</span>
+                                        <div key={idx} className="flex items-center gap-1 sm:gap-2 group cursor-default">
+                                            <div className="p-0.5 sm:p-1 rounded-full bg-white/5 border border-white/10 group-hover:border-white/30 transition-colors">
+                                                <span className="text-[#FDC506] drop-shadow-sm text-[10px] sm:text-xs">{feature.icon}</span>
                                             </div>
                                             <span className="whitespace-nowrap text-gray-300 group-hover:text-white transition-colors hidden sm:inline">{feature.text}</span>
                                         </div>
@@ -90,7 +90,7 @@ export const Header: React.FC = () => {
                         <div className={`w-full bg-white/95 backdrop-blur-xl border-b border-white/20 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] relative z-20 ${scrolled ? 'rounded-xl' : 'rounded-b-xl'
                             }`}>
                             <div className="w-full px-4 md:px-8 transition-all duration-500">
-                                <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-16' : 'h-24'
+                                <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-14 sm:h-16' : 'h-20 sm:h-24'
                                     }`}>
 
                                     {/* LOGO - Left Side (Flex-1 for Symmetry) */}
@@ -99,7 +99,7 @@ export const Header: React.FC = () => {
                                             <img
                                                 src="/robots/appliance-logo.png"
                                                 alt="Cool Doc Appliance Repair"
-                                                className={`object-contain transition-all duration-500 ${scrolled ? 'h-10' : 'h-16'
+                                                className={`object-contain transition-all duration-500 ${scrolled ? 'h-8 sm:h-10' : 'h-12 sm:h-16'
                                                     }`}
                                             />
                                         </div>
@@ -190,20 +190,20 @@ export const Header: React.FC = () => {
                                         </a>
 
                                         <a href="tel:8187310445" className="group relative overflow-hidden rounded-xl bg-[#E30613] shadow-lg hover:bg-[#C20510] hover:scale-105 transition-all duration-300">
-                                            <div className={`relative flex items-center gap-3 transition-all duration-500 ${scrolled ? 'px-5 py-2.5' : 'px-7 py-3.5'
+                                            <div className={`relative flex items-center gap-1.5 sm:gap-3 transition-all duration-500 ${scrolled ? 'px-2 sm:px-5 py-2 sm:py-2.5' : 'px-3 sm:px-7 py-2.5 sm:py-3.5'
                                                 }`}>
-                                                <Phone size={scrolled ? 14 : 18} className="text-white fill-white animate-tada" />
-                                                <div className="flex flex-col leading-none">
-                                                    <span className={`font-bold text-red-100 uppercase tracking-widest mb-0.5 transition-all ${scrolled ? 'text-[8px]' : 'text-[10px]'
+                                                <Phone size={scrolled ? 12 : 14} className="text-white fill-white animate-tada sm:w-[14px] sm:h-[14px] md:w-[18px] md:h-[18px] shrink-0" />
+                                                <div className="flex flex-row sm:flex-col items-center sm:items-start gap-1 sm:gap-0 leading-none">
+                                                    <span className={`font-bold text-red-100 uppercase tracking-widest sm:mb-0.5 transition-all whitespace-nowrap hidden sm:inline ${scrolled ? 'text-[8px]' : 'text-[10px]'
                                                         }`}>Call Now</span>
-                                                    <span className={`font-black text-white tracking-wide transition-all ${scrolled ? 'text-xs' : 'text-sm'
+                                                    <span className={`font-black text-white tracking-wide transition-all whitespace-nowrap ${scrolled ? 'text-[9px] sm:text-xs' : 'text-[10px] sm:text-sm'
                                                         }`}>(818) 731-0445</span>
                                                 </div>
                                             </div>
                                         </a>
 
-                                        <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden p-2 text-[#1D1D1B] bg-gray-100 rounded-xl">
-                                            <Menu size={20} />
+                                        <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden p-2 text-[#1D1D1B] bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors">
+                                            <Menu size={18} className="sm:w-5 sm:h-5" />
                                         </button>
                                     </div>
 

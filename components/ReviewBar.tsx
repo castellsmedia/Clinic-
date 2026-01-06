@@ -22,7 +22,7 @@ const BrandRating: React.FC<{
   reviews: string;
   stars?: number;
 }> = ({ icon, name, rating, reviews, stars = 5 }) => (
-  <div className="flex items-center gap-3 px-4 py-2 border-r border-gray-100 last:border-0 min-w-[200px]">
+  <div className="flex items-center gap-3 px-4 py-3 border-r border-gray-100 md:border-r md:border-b-0 border-b border-gray-100 last:border-0 last:md:border-0 w-full md:w-auto md:min-w-[200px]">
     <div className="shrink-0">
       {icon}
     </div>
@@ -96,20 +96,20 @@ export const ReviewBar: React.FC = () => {
   };
 
   return (
-    <div className="relative z-30 py-12 px-4 md:px-8 bg-[#F4F6F8]">
+    <div className="relative z-30 py-8 sm:py-12 px-4 md:px-8 bg-[#F4F6F8]">
       <div className="max-w-[1400px] mx-auto">
-        <div className="bg-white rounded-full shadow-sm border border-gray-200 p-3 md:p-4 overflow-x-auto scrollbar-hide">
-          <div className="flex items-center justify-between min-w-max gap-6 md:gap-0">
+        <div className="bg-white rounded-2xl md:rounded-full shadow-sm border border-gray-200 p-4 md:p-4">
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-0 md:gap-0">
 
             {/* Total Rating */}
-            <div className="flex items-center gap-4 px-4 md:pr-12">
-              <div className="w-14 h-14 rounded-full bg-[#00B67A] flex items-center justify-center text-white font-black text-xl shadow-lg shadow-green-500/30">
+            <div className="flex items-center gap-4 px-4 py-3 md:py-0 md:pr-12 border-b border-gray-100 md:border-b-0">
+              <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#00B67A] flex items-center justify-center text-white font-black text-lg md:text-xl shadow-lg shadow-green-500/30 shrink-0">
                 A+
               </div>
               <div>
                 <div className="text-xs font-bold text-gray-500 uppercase">Total Rating</div>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-[900] text-[#1D1D1B]">{config.totalRating}</span>
+                  <span className="text-xl md:text-2xl font-[900] text-[#1D1D1B]">{config.totalRating}</span>
                   <StarRating />
                 </div>
                 <div className="text-xs text-gray-400 font-medium">Based on {config.totalReviews}</div>
@@ -117,19 +117,21 @@ export const ReviewBar: React.FC = () => {
             </div>
 
             {/* Divider */}
-            <div className="h-10 w-px bg-gray-200 hidden md:block"></div>
+            <div className="h-px w-full md:h-10 md:w-px bg-gray-200 hidden md:block"></div>
 
             {/* Рейтинги платформ из Strapi */}
-            {ratings.map((rating) => (
-              <BrandRating
-                key={rating.platform}
-                name={getPlatformName(rating.platform)}
-                rating={rating.rating}
-                reviews={rating.reviews}
-                stars={rating.stars}
-                icon={getPlatformIcon(rating.platform, rating.image)}
-              />
-            ))}
+            <div className="flex flex-col md:flex-row">
+              {ratings.map((rating) => (
+                <BrandRating
+                  key={rating.platform}
+                  name={getPlatformName(rating.platform)}
+                  rating={rating.rating}
+                  reviews={rating.reviews}
+                  stars={rating.stars}
+                  icon={getPlatformIcon(rating.platform, rating.image)}
+                />
+              ))}
+            </div>
 
           </div>
         </div>
